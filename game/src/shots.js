@@ -85,10 +85,10 @@ function harvestSome(world, count) {
   state.selectedTool = 'siram';
 }
 
-/** Put Nara in the garden's middle path, watering can in hand. */
+/** Put Nara on the deck in front of the beds, watering can in hand. */
 function placeNara(world, x, y) {
   world.state.player.x = x ?? GARDEN.x + GARDEN.w / 2;
-  world.state.player.y = y ?? GARDEN.y + GARDEN.h - 40;
+  world.state.player.y = y ?? 560;
   world.state.selectedTool = 'siram';
 }
 

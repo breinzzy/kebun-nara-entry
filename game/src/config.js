@@ -2,10 +2,11 @@
 // 1280x720 logical area; the renderer scales it to the window, so no rule below
 // depends on the screen size.
 //
-// KEBUN NARA: Nara inherits her grandmother's hillside garden and has 28 days
-// to earn 1,200 coins before the Panen Raya festival. Six crops pay off on
-// different schedules, water and soil carry between days, and each week the
-// season rewards one crop at double price — plant now, or wait for the bonus.
+// KEBUN ATAP NARA: Nara, tukang kebun atap kos di Jakarta, punya 28 hari
+// untuk mengisi peti warung sampai 1.200 koin sebelum Panen Raya. Enam tanaman
+// bayar di jadwal berbeda, air dan tanah kebawa antar-hari, dan tiap minggu
+// musim menghargai satu tanaman dua kali lipat — tanam sekarang, atau tunggu
+// minggu bonusnya. Kucing oranye Kopi selalu mengikutinya ke mana-mana.
 
 export const FIELD = { width: 1280, height: 720 };
 
@@ -65,14 +66,19 @@ export const SEASON_BONUS = 2;
 export const BEST_KEY = 'kebun-nara.best';
 
 export const PALETTE = {
-  backdrop: '#1d2b1f',
-  skyTop: '#f7b267',
-  skyMid: '#f4845f',
-  skyBot: '#7b4b8f',
+  backdrop: '#241a2e',
+  skyTop: '#6ea8d8',
+  skyMid: '#a8cdea',
+  skyBot: '#dceef8',
   soilDark: '#5a3a28',
-  soil: '#7a5233',
-  soilWet: '#4e3018',
-  bedEdge: '#3c2417',
+  soil: '#86603c',
+  soilWet: '#5d3a20',
+  bedEdge: '#8a5a3b',
+  bedWallL: '#a9714b',
+  bedWallR: '#6e4429',
+  roof: '#c9a87e',
+  roofEdge: '#8a5a3b',
+  roofLine: 'rgba(90,58,40,0.5)',
   grass: '#5f9e52',
   grassDark: '#4a7d42',
   path: '#c9a86a',
@@ -86,6 +92,9 @@ export const PALETTE = {
   red: '#e5534b',
   water: '#4fc3f7',
   ready: '#ffd94d',
+  skyline: '#3a2b4d',
+  skylineFar: '#4a3560',
+  windowLit: '#ffd166',
 };
 
 export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';

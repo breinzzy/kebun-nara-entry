@@ -9,11 +9,39 @@ import { BEDS, CAMPAIGN, PEST, PLAYER, SEASON_BONUS, SOIL, WATER, WITHER_DRY_DAY
 import { CROPS, sellPrice, stageOf } from './crops.js';
 import { featuredOfWeek, makeForecast, seasonOf, weekOf } from './calendar.js';
 
-/** The garden's rectangle on the 1280x720 field; render and input share it. */
-export const GARDEN = { x: 214, y: 86, w: 856, h: 552 };
-const CELL_W = GARDEN.w / BEDS.cols;
-const CELL_H = GARDEN.h / BEDS.rows;
-const GAP = 7;
+/**
+ * The rooftop in a shallow 3/4 view, like the reference photo: 6 columns x 4
+ * rows of raised beds as rectangles on a roof that fills the frame, a real
+ * parapet wall at the back, the city beyond it. Bed (col, row) top-left:
+ *   x = GRID.x + col * 116, y = GRID.y + row * 78; bed 108x66.
+ * plotRect returns the bed's rectangle so clicks and the nearest-bed search
+ * keep working on the same numbers the renderer draws.
+ */
+export const GRID = { x: 296, y: 215, tw: 108, th: 66, sx: 116, sy: 78 };
+/** The rooftop's walkable area on the 1280x720 field; render and input share it. */
+export const GARDEN = { x: 240, y: 205, w: 800, h: 400 };
+
+/** The centre of bed (col, row) on screen. */
+export function bedCentre(col, row) {
+  return { x: GRID.x + col * GRID.sx + GRID.tw / 2, y: GRID.y + row * GRID.sy + GRID.th / 2 };
+}
+
+/** The plot rectangle for bed `index` (0-23, row-major). */
+export function plotRect(index) {
+  const col = index % BEDS.cols;
+  const row = Math.floor(index / BEDS.cols);
+  return { x: GRID.x + col * GRID.sx, y: GRID.y + row * GRID.sy, w: GRID.tw, h: GRID.th };
+}
+
+/** Which bed, if any, the point (x, y) falls on (rectangular grid). */
+export function plotAt(x, y) {
+  const col = Math.floor((x - GRID.x) / GRID.sx);
+  const row = Math.floor((y - GRID.y) / GRID.sy);
+  if (col < 0 || col >= BEDS.cols || row < 0 || row >= BEDS.rows) return -1;
+  if (x - (GRID.x + col * GRID.sx) > GRID.tw) return -1;
+  if (y - (GRID.y + row * GRID.sy) > GRID.th) return -1;
+  return row * BEDS.cols + col;
+}
 
 export const EVENT_PLANT = 1;
 export const EVENT_WATER = 2;
@@ -22,26 +50,6 @@ export const EVENT_COIN = 8;
 export const EVENT_WITHER = 16;
 export const EVENT_PEST = 32;
 export const EVENT_DAY = 64;
-
-/** The plot rectangle for bed `index` (0-23, row-major). */
-export function plotRect(index) {
-  const col = index % BEDS.cols;
-  const row = Math.floor(index / BEDS.cols);
-  return {
-    x: GARDEN.x + col * CELL_W + GAP,
-    y: GARDEN.y + row * CELL_H + GAP,
-    w: CELL_W - GAP * 2,
-    h: CELL_H - GAP * 2,
-  };
-}
-
-/** Which bed, if any, the point (x, y) falls on. */
-export function plotAt(x, y) {
-  if (x < GARDEN.x || y < GARDEN.y || x >= GARDEN.x + GARDEN.w || y >= GARDEN.y + GARDEN.h) return -1;
-  const col = Math.floor((x - GARDEN.x) / CELL_W);
-  const row = Math.floor((y - GARDEN.y) / CELL_H);
-  return row * BEDS.cols + col;
-}
 
 export function createWorld(random) {
   const plots = [];
@@ -255,7 +263,7 @@ export function createWorld(random) {
     if (len === 0) return;
     const nx = player.x + (dx / len) * PLAYER.speed * dt;
     const ny = player.y + (dy / len) * PLAYER.speed * dt;
-    player.x = Math.min(GARDEN.x + GARDEN.w - 10, Math.max(GARDEN.x - 190, nx));
+    player.x = Math.min(GARDEN.x + GARDEN.w - 10, Math.max(GARDEN.x, nx));
     player.y = Math.min(GARDEN.y + GARDEN.h - 12, Math.max(GARDEN.y - 6, ny));
   }
 
