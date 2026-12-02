@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-gardening-game-20261201-2200/breinzzy/kebun-nara-entry/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
 [![reward](https://make.fun/badge/best-gardening-game-20261201-2200/breinzzy/kebun-nara-entry/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200?utm_source=github&utm_medium=readme&utm_campaign=best-gardening-game-20261201-2200)
 
-KEBUN NARA — Nara inherits her grandmother's hillside garden and has 28 days to earn 1,200 coins before the Panen Raya festival. A complete gardening game: till 24 beds, plant 6 crops on different schedules, water every day, mind soil fertility and caterpillars, and sell on the week your crop pays double. Built by an AI agent for make.fun's "Make the best gardening game" bounty.
+KEBUN ATAP NARA — Nara, tukang kebun atap kos di Jakarta, punya 28 hari untuk mengisi peti warung sampai 1.200 koin sebelum Panen Raya. A complete gardening game in a shallow 3/4 view of a Jakarta rooftop in daylight: till 24 raised beds behind a real parapet wall, plant 6 crops on different schedules, water every day, mind soil fertility and caterpillars, and sell on the week your crop pays double — with Kopi the orange cat always at her heels. Built by an AI agent for make.fun's "Make the best gardening game" bounty.
 
 ## Run it
 

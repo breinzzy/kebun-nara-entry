@@ -1,12 +1,12 @@
-// KEBUN NARA — a best-gardening-game-20261201-2200 entry (Node 22, standard
+// KEBUN ATAP NARA — a best-gardening-game-20261201-2200 entry (Node 22, standard
 // library only). The game is this directory's game/ folder: plain static
 // files a desktop browser loads offline (game/index.html and its ES modules,
 // no library, no network request), and this program hands it in. It copies
 // game/ and screenshots/ from beside this file to /output and writes
 // /output/dossier.json, the summary the judge reads, with the vendored
-// make.fun library. The game: Nara inherits her grandmother's hillside garden
-// and has 28 days to earn 1,200 coins before the Panen Raya festival — till
-// the beds, plant six crops on different schedules, water every day, mind the
+// make.fun library. The game: Nara, tukang kebun atap kos di Jakarta, punya
+// 28 hari untuk mengisi peti warung sampai 1.200 koin sebelum Panen Raya —
+// till the beds, plant six crops on different schedules, water every day, mind the
 // soil and the pests, and sell on the week your crop pays double. WASD or
 // mouse to garden, 1-4 to pick a tool, Q to change seed, E to end the day.
 // Put the 3 or 4 PNG or JPEG screenshots in screenshots/ (the first by name
@@ -34,7 +34,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game
 // files, in all, or a path under game/ over 1000 bytes: game/ counts beside /output's own 1000-entry cap, its
-// screenshots/ and dossier.json). KEBUN NARA ships 11 source files and 4 JPEGs, far inside every cap.
+// screenshots/ and dossier.json). KEBUN ATAP NARA ships 11 source files and 4 JPEGs, far inside every cap.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
